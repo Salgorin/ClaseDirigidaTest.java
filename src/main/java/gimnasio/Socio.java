@@ -31,8 +31,9 @@ public class Socio {
     public void pagarCuota() {
         this.cuotaAlDia = true;
     }
-}
+
 
 public String describir() {
-    return nombre + " (" + (cuotaAlDia ? "al dia" : "pendiente" + ")";
+    return nombre + " (" + (cuotaAlDia ? "al dia" : "pendiente" + ")");
+}
 }
