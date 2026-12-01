@@ -32,3 +32,7 @@ public class Socio {
         this.cuotaAlDia = true;
     }
 }
+
+public String describir() {
+    return nombre + " (" + (cuotaAlDia ? "al dia" : "pendiente" + ")";
+}
