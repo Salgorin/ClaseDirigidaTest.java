@@ -1,0 +1,12 @@
+# Compilación
+target/
+out/
+*.class
+
+
+# Entornos
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
