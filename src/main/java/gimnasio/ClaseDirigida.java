@@ -65,6 +65,6 @@ public class ClaseDirigida {
     }
 
     public String resumen() {
-        return "Clase " + nombre + " con aforo " + aforo;
+        return "Clase " + nombre + "inscritos " + inscritos + " con aforo " + aforo;
     }
 }
