@@ -3,11 +3,13 @@ package gimnasio;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class ClaseDirigida {
 
     private final String nombre;
     private final int aforo;
     private final List<Socio> inscritos = new ArrayList<>();
+
 
 
     public ClaseDirigida(String nombre, int aforo) {
@@ -66,5 +68,9 @@ public class ClaseDirigida {
 
     public String resumen() {
         return "Clase " + nombre + " con aforo " + aforo;
+    }
+
+    public  String resumenInscritos(){
+        return "Clase: " + nombre + " inscritos " + inscritos + " y el aforo es " + aforo;
     }
 }
