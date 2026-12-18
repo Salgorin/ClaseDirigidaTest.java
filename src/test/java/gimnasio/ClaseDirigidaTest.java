@@ -144,17 +144,15 @@ class ClaseDirigidaTest {
 
     @ParameterizedTest(name = "el nombre [{0}] no vale")
     @ValueSource(strings = {"", " "})
-
     void nombreNoValidoLanzaExcepcion(String nombre) {
 
         assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida(nombre, 10));
 
 
-}
+    }
 
     @Test
     @DisplayName("El mensaje del aforo dice qué regla se ha roto")
-
     void mensajeDelAforoNoValido() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida("Spinning", 0));
 
@@ -162,29 +160,36 @@ class ClaseDirigidaTest {
     }
 
 
-
-@Test
-
-    void conLosDatosMalAvisaDelNombre(){
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida("", 0 ));
+    @Test
+    void conLosDatosMalAvisaDelNombre() {
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida("", 0));
 
         assertTrue(ex.getMessage().contains("nombre"));
-}
+    }
 
-@ParameterizedTest(name ="nombre [{0}] y aforo {1} -> mensaje sobre el {2}")
+    @ParameterizedTest(name = "nombre [{0}] y aforo {1} -> mensaje sobre el {2}")
     @CsvSource({
             "Spinning,  0, aforo",
             "Spinning, -3, aforo",
             "'',        5, nombre",
             "'   ',     5, nombre",
     })
-
     void cadaDatoNoValidoTieneSuMensaje(String nombre, int aforo, String fragmentoEsperado) {
-    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida(nombre, aforo));
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida(nombre, aforo));
 
-    assertTrue(ex.getMessage().contains(fragmentoEsperado), "el mensaje tendria que hablar de" + ex.getMessage() + ", y dice: " + fragmentoEsperado);
+        assertTrue(ex.getMessage().contains(fragmentoEsperado), "el mensaje tendria que hablar de" + ex.getMessage() + ", y dice: " + fragmentoEsperado);
+    }
+
+
+@Test
+@DisplayName("Un socio con la cuota sin pagar no entra en las clases")
+
+void socioSinCuotaNoEntra(){
+    Socio Rafael = new Socio ("S-002,", "Rafa", false);
+        boolean inscrito = spinning.inscribir(Rafael);
+        assertFalse(inscrito);
+        assertEquals(1, spinning.plazasLibres());
 }
-
 }
 
 
